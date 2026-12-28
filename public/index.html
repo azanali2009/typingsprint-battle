@@ -26,5 +26,55 @@
   </head>
   <body class="bg-[#060913] text-[#F8FAFC] antialiased selection:bg-[#F59E0B] selection:text-[#060913]">
     <div id="root"></div>
-  </body>
+  
+<script>
+(function(){
+var F={
+ '1':['Left chhoti ungli','#f472b6'],'q':['Left chhoti ungli','#f472b6'],'a':['Left chhoti ungli','#f472b6'],'z':['Left chhoti ungli','#f472b6'],
+ '2':['Left teesri ungli','#fb923c'],'w':['Left teesri ungli','#fb923c'],'s':['Left teesri ungli','#fb923c'],'x':['Left teesri ungli','#fb923c'],
+ '3':['Left darmiyani ungli','#facc15'],'e':['Left darmiyani ungli','#facc15'],'d':['Left darmiyani ungli','#facc15'],'c':['Left darmiyani ungli','#facc15'],
+ '4':['Left pehli ungli','#4ade80'],'5':['Left pehli ungli','#4ade80'],'r':['Left pehli ungli','#4ade80'],'t':['Left pehli ungli','#4ade80'],'f':['Left pehli ungli','#4ade80'],'g':['Left pehli ungli','#4ade80'],'v':['Left pehli ungli','#4ade80'],'b':['Left pehli ungli','#4ade80'],
+ '6':['Right pehli ungli','#38bdf8'],'7':['Right pehli ungli','#38bdf8'],'y':['Right pehli ungli','#38bdf8'],'u':['Right pehli ungli','#38bdf8'],'h':['Right pehli ungli','#38bdf8'],'j':['Right pehli ungli','#38bdf8'],'n':['Right pehli ungli','#38bdf8'],'m':['Right pehli ungli','#38bdf8'],
+ '8':['Right darmiyani ungli','#a78bfa'],'i':['Right darmiyani ungli','#a78bfa'],'k':['Right darmiyani ungli','#a78bfa'],',':['Right darmiyani ungli','#a78bfa'],
+ '9':['Right teesri ungli','#f472b6'],'o':['Right teesri ungli','#f472b6'],'l':['Right teesri ungli','#f472b6'],'.':['Right teesri ungli','#f472b6'],
+ '0':['Right chhoti ungli','#fb923c'],'-':['Right chhoti ungli','#fb923c'],'=':['Right chhoti ungli','#fb923c'],'p':['Right chhoti ungli','#fb923c'],'[':['Right chhoti ungli','#fb923c'],']':['Right chhoti ungli','#fb923c'],';':['Right chhoti ungli','#fb923c'],"'":['Right chhoti ungli','#fb923c'],'/':['Right chhoti ungli','#fb923c'],
+ 'space':['Angootha (thumb)','#facc15'],' ':['Angootha (thumb)','#facc15']
+};
+var SHIFT={'!':'1','@':'2','#':'3','$':'4','%':'5','^':'6','&':'7','*':'8','(':'9',')':'0','_':'-','+':'=','{':'[','}':']',':':';','"':"'",'<':',','>':'.','?':'/'};
+function fingerFor(ch){
+ if(!ch) return null;
+ if(ch==='SPACE') return F['space'];
+ var k=SHIFT[ch]||ch.toLowerCase();
+ return F[k]||null;
+}
+function tick(){
+ var sec=document.querySelector('section[aria-label="Live illuminated keyboard"]');
+ if(!sec) return;
+ // color keys by finger
+ sec.querySelectorAll('div').forEach(function(d){
+   var t=(d.textContent||'').trim();
+   if(t.length===1 && F[t.toLowerCase()] && d.children.length<=2){
+     d.style.borderBottom='4px solid '+F[t.toLowerCase()][1];
+   }
+   if(t==='SPACE'){ d.style.borderBottom='4px solid #facc15'; }
+ });
+ var guide=sec.querySelector('#finger-guide');
+ if(!guide){
+   guide=document.createElement('div');
+   guide.id='finger-guide';
+   guide.style.cssText='margin:10px auto 2px;max-width:48rem;text-align:center;font-size:14px;font-weight:700;color:#FCD34D;background:rgba(245,158,11,.12);border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:8px 12px';
+   sec.appendChild(guide);
+ }
+ var m=(sec.textContent||'').match(/Next key:\s*(SPACE|.)/);
+ var next=m?m[1]:null;
+ var f=fingerFor(next);
+ var msg='Haath beech wali line par rakho: Left A S D F · Right J K L ;';
+ if(next && f) msg='👉 '+(next==='SPACE'?'SPACE':next.toUpperCase())+' dabana hai — '+f[0]+' se dabao';
+ if(guide.textContent!==msg) guide.textContent=msg;
+ if(f) guide.style.borderColor=f[1];
+}
+setInterval(tick,250);
+})();
+</script>
+</body>
 </html>
