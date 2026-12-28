@@ -14,31 +14,115 @@ const career = [];
 
 const TEXTS = {
   english: {
-    easy: 'the quick brown fox jumps over the lazy dog and runs through the green field under the bright sun',
-    medium: 'practice makes progress every single day because small efforts repeated with patience build real skill over time',
-    hard: 'extraordinary determination transforms ordinary moments into remarkable achievements when discipline meets consistent deliberate practice daily',
+    easy: [
+      'Ali woke up early in the morning and opened his window to see the sun rising over the green hills near his small village',
+      'Sara packed her school bag with books and pencils then walked with her friend to the park where birds were singing in tall trees',
+      'The little cat ran across the garden chasing a red ball while children laughed and played near the old mango tree',
+      'Ahmed rode his bicycle to the market to buy fresh bread milk and sweet oranges for his family breakfast',
+      'Rain fell softly on the roof as grandmother told a story about a brave sailor who crossed the wide blue sea',
+      'The train moved slowly through fields of wheat and farmers waved at passengers sitting near the open windows',
+      'Fatima planted small seeds in wet soil and watered them every day until tiny green leaves appeared in the sunlight',
+      'A kind shopkeeper gave the hungry boy a warm meal and told him to study hard and never give up his dreams',
+    ],
+    medium: [
+      'When Bilal started learning computer skills he made many mistakes but his teacher encouraged him to practice daily and soon he built his first small website for a local bakery',
+      'The old library at the corner of the street held thousands of stories and every evening students gathered there to read discuss ideas and prepare for their exams together',
+      'During the long journey through the mountains the travelers shared food helped each other cross narrow bridges and watched clouds drift below the high rocky peaks',
+      'Ayesha opened a small tailoring shop with one sewing machine and within a year her honest work and fair prices brought customers from every neighborhood in the town',
+      'The football team trained before sunrise in cold weather because their coach believed discipline teamwork and patience mattered more than talent alone on match day',
+      'After months of saving money Hassan bought tools for his workshop and began repairing bicycles for children who could not afford expensive services elsewhere',
+      'The river flooded the low fields after heavy rain so villagers worked together building sand walls and moving animals to higher ground before night arrived',
+      'Learning a new language felt difficult at first but listening to conversations reading short stories and speaking without fear slowly made every word easier to remember',
+    ],
+    hard: [
+      'Extraordinary entrepreneurs understand that sustainable growth requires disciplined experimentation careful measurement of customer behavior and the courage to abandon attractive ideas when evidence consistently contradicts initial assumptions about the market',
+      'The ancient astronomers meticulously recorded celestial movements across generations enabling later scientists to calculate planetary orbits predict eclipses and comprehend humanity position within an immense expanding universe',
+      'Successful organizations cultivate psychological safety because employees who fear humiliation rarely report errors propose unconventional solutions or challenge flawed strategies before minor problems become catastrophic institutional failures',
+      'Photographers working in remote wilderness must anticipate rapidly changing light protect sensitive equipment from moisture and remain patient for hours awaiting a fleeting moment of extraordinary natural beauty',
+      'The professor argued that technological progress without ethical reflection could amplify inequality concentrate power and erode public trust even while delivering remarkable convenience to privileged consumers worldwide',
+      'Mountain rescue teams coordinate helicopters medical specialists and experienced climbers under severe weather conditions where every decision involves uncertainty limited visibility and potentially life threatening consequences',
+      'Architects designing libraries for crowded cities balance natural illumination acoustic comfort flexible study spaces and durable materials while preserving an atmosphere that encourages concentration curiosity and quiet collaboration',
+      'Translating poetry demands sensitivity to rhythm metaphor cultural memory and emotional nuance because literal accuracy alone often destroys the music and deeper meaning of the original work',
+    ],
   },
   roman_urdu: {
-    easy: 'mehnat karne wala kabhi haar nahi maanta aur har din thoda thoda aage barhta rehta hai',
-    medium: 'waqt ki qadar karne wale log zindagi mein kamyabi hasil karte hain kyun ke har lamha qeemti hota hai',
-    hard: 'mustaqil mizaji aur sabr ke saath ki gayi mehnat insaan ko manzil tak pohanchati hai chahe raasta kitna hi mushkil ho',
+    easy: [
+      'Ali subah jaldi utha aur khirki khol kar hare bhare paharon ke peeche se nikalta hua suraj dekhne laga',
+      'Sara ne apna school bag tayyar kiya aur dost ke saath park gayi jahan unche darakhton par parinde ga rahe thay',
+      'Chhoti si billi bagh mein laal giend ke peeche bhagti rahi aur bachay aam ke darakht ke paas khelte rahe',
+      'Ahmed cycle par bazaar gaya taake ghar walon ke nashtay ke liye taza roti doodh aur meethay santray le aaye',
+      'Barish ki halki boonden chhat par gir rahi theen aur dadi ek bahadur mallah ki kahani suna rahi theen',
+      'Train gehun ke kheton se guzarti rahi aur kisan khirkiyon ke paas baithe musafiron ko haath hila kar salaam karte rahe',
+      'Fatima ne geeli mitti mein chhote beej boye aur roz paani diya yahan tak ke hare patte nikal aaye',
+      'Ek meherbaan dukandaar ne bhooke larke ko garam khana diya aur kaha ke mehnat se parho aur sapne kabhi na chhoro',
+    ],
+    medium: [
+      'Jab Bilal ne computer seekhna shuru kiya to us se bohat ghaltiyan huin lekin ustaad ne roz mashq karne ko kaha aur jald hi us ne ek bakery ke liye chhoti si website bana li',
+      'Gali ke kone wali purani library mein hazaron kahaniyan theen aur har shaam talib ilm wahan parhne khayalat par baat karne aur imtihan ki tayyari karne aate thay',
+      'Paharon ke lambe safar mein musafiron ne khana baanta tang pulon ko paar karne mein ek doosre ki madad ki aur unchi chotiyon ke neeche badal dekhay',
+      'Ayesha ne ek silai machine se chhoti si dukaan kholi aur ek saal ke andar us ke imaandaar kaam aur munasib qeematon ne poore sheher se gahak la diye',
+      'Football team thand mein suraj nikalne se pehle mashq karti thi kyunke coach ka khayal tha ke nazm o zabt aur team work sirf hunar se zyada zaroori hai',
+      'Kai maheenay paisay bacha kar Hassan ne apni workshop ke auzaar khareeday aur un bachon ki cycle theek karna shuru ki jo mehngi service nahi le sakte thay',
+      'Tez barish ke baad darya ka paani kheton mein aa gaya to gaon walon ne mil kar rait ki deewarein banayen aur janwaron ko unchi jagah le gaye',
+      'Nayi zuban seekhna pehle mushkil laga lekin guftagu sunne chhoti kahaniyan parhne aur baghair dare bolne se har lafz yaad karna aasan hota gaya',
+    ],
+    hard: [
+      'Kamyab karobari log samajhte hain ke mustaqil taraqqi ke liye musalsal tajarbay gahak ke rawaiye ki durust pemaish aur un khayalat ko chhorne ki himmat chahiye jinhen saboot ghalat sabit kar dein',
+      'Qadeem mahireen e falakiyat ne naslon tak sitaron ki harkat likhi jis se baad ke sciencedanon ko sayyaron ke madaar aur grahan ka hisaab lagana mumkin hua',
+      'Behtareen idaray mulazimeen ko mehfooz mahol dete hain kyunke jo log zillat se darte hain woh ghalti ki khabar nahi dete aur naye hal bhi nahi batate',
+      'Door daraz janglon mein kaam karne wale photographer ko badalti roshni ka andaza lagana auzaaron ko nami se bachana aur ghanton sabr se intezaar karna parta hai',
+      'Professor ka kehna tha ke akhlaqi soch ke baghair technology taraqqi na insafi barha sakti hai aur awam ka aitmaad kamzor kar sakti hai',
+      'Pahari bachao teamen sakht mausam mein helicopter doctor aur tajarbakaar koh paimaon ko mila kar kaam karti hain jahan har faisla khatarnak ho sakta hai',
+      'Bheer bharay shehron ke liye library banane wale mahireen roshni khamoshi parhne ki jagah aur mazboot samaan ka tawazun rakhte hain',
+      'Shayari ka tarjuma karne ke liye lay istaaray saqafati yaad aur jazbaat ki bareeki samajhna zaroori hai kyunke sirf lafzi tarjuma asal husn khatam kar deta hai',
+    ],
   },
   urdu: {
-    easy: 'محنت کرنے والا کبھی ہار نہیں مانتا اور ہر دن تھوڑا تھوڑا آگے بڑھتا رہتا ہے',
-    medium: 'وقت کی قدر کرنے والے لوگ زندگی میں کامیابی حاصل کرتے ہیں کیونکہ ہر لمحہ قیمتی ہوتا ہے',
-    hard: 'مستقل مزاجی اور صبر کے ساتھ کی گئی محنت انسان کو منزل تک پہنچاتی ہے چاہے راستہ کتنا ہی مشکل ہو',
+    easy: [
+      'علی صبح جلدی اٹھا اور کھڑکی کھول کر سبز پہاڑوں کے پیچھے سے نکلتا ہوا سورج دیکھنے لگا',
+      'سارہ نے اپنا اسکول بیگ تیار کیا اور دوست کے ساتھ پارک گئی جہاں اونچے درختوں پر پرندے گا رہے تھے',
+      'چھوٹی سی بلی باغ میں لال گیند کے پیچھے بھاگتی رہی اور بچے آم کے درخت کے پاس کھیلتے رہے',
+      'احمد سائیکل پر بازار گیا تاکہ گھر والوں کے ناشتے کے لیے تازہ روٹی دودھ اور میٹھے سنترے لے آئے',
+      'بارش کی ہلکی بوندیں چھت پر گر رہی تھیں اور دادی ایک بہادر ملاح کی کہانی سنا رہی تھیں',
+      'ٹرین گندم کے کھیتوں سے گزرتی رہی اور کسان کھڑکیوں کے پاس بیٹھے مسافروں کو ہاتھ ہلا کر سلام کرتے رہے',
+      'فاطمہ نے گیلی مٹی میں چھوٹے بیج بوئے اور روز پانی دیا یہاں تک کہ سبز پتے نکل آئے',
+      'ایک مہربان دکاندار نے بھوکے لڑکے کو گرم کھانا دیا اور کہا کہ محنت سے پڑھو اور خواب کبھی نہ چھوڑو',
+    ],
+    medium: [
+      'جب بلال نے کمپیوٹر سیکھنا شروع کیا تو اس سے بہت غلطیاں ہوئیں لیکن استاد نے روز مشق کرنے کو کہا اور جلد ہی اس نے ایک بیکری کے لیے چھوٹی سی ویب سائٹ بنا لی',
+      'گلی کے کونے والی پرانی لائبریری میں ہزاروں کہانیاں تھیں اور ہر شام طالب علم وہاں پڑھنے خیالات پر بات کرنے اور امتحان کی تیاری کرنے آتے تھے',
+      'پہاڑوں کے لمبے سفر میں مسافروں نے کھانا بانٹا تنگ پلوں کو پار کرنے میں ایک دوسرے کی مدد کی اور اونچی چوٹیوں کے نیچے بادل دیکھے',
+      'عائشہ نے ایک سلائی مشین سے چھوٹی سی دکان کھولی اور ایک سال کے اندر اس کے ایماندار کام اور مناسب قیمتوں نے پورے شہر سے گاہک لا دیے',
+      'فٹبال ٹیم ٹھنڈ میں سورج نکلنے سے پہلے مشق کرتی تھی کیونکہ کوچ کا خیال تھا کہ نظم و ضبط اور ٹیم ورک صرف ہنر سے زیادہ ضروری ہے',
+      'کئی مہینے پیسے بچا کر حسن نے اپنی ورکشاپ کے اوزار خریدے اور ان بچوں کی سائیکل ٹھیک کرنا شروع کی جو مہنگی سروس نہیں لے سکتے تھے',
+      'تیز بارش کے بعد دریا کا پانی کھیتوں میں آ گیا تو گاؤں والوں نے مل کر ریت کی دیواریں بنائیں اور جانوروں کو اونچی جگہ لے گئے',
+      'نئی زبان سیکھنا پہلے مشکل لگا لیکن گفتگو سننے چھوٹی کہانیاں پڑھنے اور بغیر ڈرے بولنے سے ہر لفظ یاد کرنا آسان ہوتا گیا',
+    ],
+    hard: [
+      'کامیاب کاروباری لوگ سمجھتے ہیں کہ مستقل ترقی کے لیے مسلسل تجربے گاہک کے رویے کی درست پیمائش اور ان خیالات کو چھوڑنے کی ہمت چاہیے جنہیں ثبوت غلط ثابت کر دیں',
+      'قدیم ماہرین فلکیات نے نسلوں تک ستاروں کی حرکت لکھی جس سے بعد کے سائنس دانوں کو سیاروں کے مدار اور گرہن کا حساب لگانا ممکن ہوا',
+      'بہترین ادارے ملازمین کو محفوظ ماحول دیتے ہیں کیونکہ جو لوگ ذلت سے ڈرتے ہیں وہ غلطی کی خبر نہیں دیتے اور نئے حل بھی نہیں بتاتے',
+      'دور دراز جنگلوں میں کام کرنے والے فوٹوگرافر کو بدلتی روشنی کا اندازہ لگانا اوزاروں کو نمی سے بچانا اور گھنٹوں صبر سے انتظار کرنا پڑتا ہے',
+      'پروفیسر کا کہنا تھا کہ اخلاقی سوچ کے بغیر ٹیکنالوجی ترقی ناانصافی بڑھا سکتی ہے اور عوام کا اعتماد کمزور کر سکتی ہے',
+      'پہاڑی بچاؤ ٹیمیں سخت موسم میں ہیلی کاپٹر ڈاکٹر اور تجربہ کار کوہ پیماؤں کو ملا کر کام کرتی ہیں جہاں ہر فیصلہ خطرناک ہو سکتا ہے',
+      'بھیڑ بھرے شہروں کے لیے لائبریری بنانے والے ماہرین روشنی خاموشی پڑھنے کی جگہ اور مضبوط سامان کا توازن رکھتے ہیں',
+      'شاعری کا ترجمہ کرنے کے لیے لے استعارے ثقافتی یاد اور جذبات کی باریکی سمجھنا ضروری ہے کیونکہ صرف لفظی ترجمہ اصل حسن ختم کر دیتا ہے',
+    ],
   },
 };
 
 function makeText(language, difficulty, durationSeconds) {
-  const base = (TEXTS[language] || TEXTS.english)[difficulty] || TEXTS.english.medium;
-  const words = base.split(' ');
+  const stories = (TEXTS[language] || TEXTS.english)[difficulty] || TEXTS.english.medium;
   const target = Math.max(30, Math.round(durationSeconds * 1.2));
+  const shuffled = [...stories].sort(() => Math.random() - 0.5);
   const out = [];
-  let i = Math.floor(Math.random() * words.length);
-  while (out.length < target) { out.push(words[i % words.length]); i += 1 + Math.floor(Math.random() * 3); }
-  return out.join(' ');
+  for (const story of shuffled) {
+    out.push(...story.split(' '));
+    if (out.length >= target) break;
+  }
+  return out.slice(0, target).join(' ');
 }
+
 
 function newCode() {
   const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
